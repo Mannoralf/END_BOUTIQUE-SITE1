@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma Boutique | Vêtements, chaussures et accessoires</title>
+<meta name="description" content="Vêtements, chaussures et articles divers pour toute la famille.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="conteneur">
+  <a class="logo" href="index.html">Ma Boutique</a>
+  <nav aria-label="Navigation principale">
+    <a href="#produits">Nos articles</a>
+    <a href="special.html">Spécial</a>
+    <a href="#apropos">À propos</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main>
+  <div class="hero"><div class="conteneur">
+    <div>
+      <h1>Habillez-vous. Chaussez-vous. Complétez.</h1>
+      <p>Vêtements, chaussures et petits articles pour toute la famille, choisis avec soin et à prix justes.</p>
+      <a class="btn" href="#produits">Voir les articles</a>
+    </div>
+    <div class="formes" aria-hidden="true"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>
+  </div></div>
+
+  <section id="produits"><div class="conteneur">
+    <h2>Nos articles</h2>
+    <div class="filtres" role="group" aria-label="Filtrer par catégorie"></div>
+    <div class="grille" id="grille"></div>
+  </div></section>
+
+  <section id="apropos"><div class="conteneur deux">
+    <div><h2>Une boutique, tout pour vous</h2></div>
+    <div>
+      <p>Nous aidons nos clients à trouver des vêtements confortables, des chaussures solides et les petits articles qui font la différence : sacs, ceintures, casquettes et bien plus.</p>
+      <p style="margin-top:1rem">Passez en boutique pour essayer, comparer et repartir avec ce qui vous va vraiment.</p>
+    </div>
+  </div></section>
+
+  <section class="contact" id="contact"><div class="conteneur deux">
+    <div>
+      <h2>Nous contacter</h2>
+      <p>Une question sur un article ou sa disponibilité ? Écrivez-nous, nous répondons vite.</p>
+      <p style="margin-top:1rem">
+        <a href="https://wa.me/0000000000">Écrire sur WhatsApp</a><br>
+        <a href="tel:+0000000000">+000 00 00 00 00</a><br>
+        <a href="mailto:contact@maboutique.com">contact@maboutique.com</a>
+      </p>
+    </div>
+    <div>
+      <h2>Horaires</h2>
+      <ul>
+        <li><span>Lundi à vendredi</span><span>9h – 18h</span></li>
+        <li><span>Samedi</span><span>9h – 16h</span></li>
+        <li><span>Dimanche</span><span>Fermé</span></li>
+      </ul>
+      <p style="margin-top:1rem">Adresse : 12 rue Exemple, Votre ville</p>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="conteneur">© <span id="annee"></span> Ma Boutique. <a href="admin.html">Administration</a></div></footer>
+
+<script src="app.js"></script>
+<script>
+(async () => {
+  const d = await chargerDonnees();
+  afficherBandeau(d.annonce);
+  const grille = document.getElementById("grille"), zone = document.querySelector(".filtres");
+  const cats = ["Tout", ...new Set(d.produits.map(p => p.cat))];
+  const afficher = cat => {
+    const liste = d.produits.filter(p => cat === "Tout" || p.cat === cat);
+    grille.innerHTML = liste.length ? liste.map(carte).join("") : '<p class="vide">Aucun article pour le moment.</p>';
+  };
+  cats.forEach((cat, i) => {
+    const b = document.createElement("button");
+    b.textContent = cat; b.setAttribute("aria-pressed", i === 0);
+    b.onclick = () => { zone.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); afficher(cat); };
+    zone.appendChild(b);
+  });
+  afficher("Tout");
+})();
+</script>
+</body>
+</html>

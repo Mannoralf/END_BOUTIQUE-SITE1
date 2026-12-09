@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offres spéciales | Ma Boutique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="conteneur">
+  <a class="logo" href="index.html">Ma Boutique</a>
+  <nav aria-label="Navigation principale">
+    <a href="index.html#produits">Nos articles</a>
+    <a href="special.html" aria-current="page">Spécial</a>
+    <a href="index.html#apropos">À propos</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main><section><div class="conteneur">
+  <h1 class="titre-page">Offres spéciales</h1>
+  <p id="texte" class="vide"></p>
+  <div class="grille" id="grille" style="margin-top:1.6rem"></div>
+</div></section></main>
+
+<footer><div class="conteneur">© <span id="annee"></span> Ma Boutique. <a href="admin.html">Administration</a></div></footer>
+
+<script src="app.js"></script>
+<script>
+(async () => {
+  const d = await chargerDonnees();
+  const a = d.annonce, actif = annonceActive(a);
+  const liste = actif ? d.produits.filter(p => p.special && p.prixSpecial) : [];
+  document.getElementById("texte").textContent = actif
+    ? a.texte + (a.fin ? " Jusqu'au " + new Date(a.fin + "T12:00:00").toLocaleDateString("fr-FR") + "." : "")
+    : "Aucune offre spéciale pour le moment. Revenez bientôt.";
+  document.getElementById("grille").innerHTML = liste.map(carte).join("");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Administration | Ma Boutique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.page{padding:2rem 0 4rem}
+.onglets{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0 1.6rem}
+.onglets button{font:inherit;font-weight:500;cursor:pointer;padding:.6rem 1.2rem;border-radius:999px;border:2px solid var(--encre);background:transparent;color:var(--encre)}
+.onglets button[aria-selected="true"]{background:var(--encre);color:var(--blanc)}
+.panneau{display:none}.panneau.actif{display:block}
+.boite{background:var(--blanc);border-radius:18px;padding:1.4rem;margin-bottom:1.4rem}
+.boite h3{font-family:var(--titre);margin-bottom:.8rem}
+input,textarea,select{font:inherit;padding:.5rem .7rem;border:2px solid #cfd5df;border-radius:10px;background:var(--blanc);color:var(--encre);max-width:100%}
+input:focus,textarea:focus{border-color:var(--encre)}
+label{display:block;font-weight:500;margin:.8rem 0 .3rem}
+.tableau{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:780px}
+th{text-align:left;font-size:.95rem;padding:.4rem}
+td{padding:.3rem}
+td input{width:100%}
+td input.petit{width:80px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem;margin:1.2rem 0}
+.kpi{background:var(--blanc);border-radius:16px;padding:1rem 1.2rem}
+.kpi b{display:block;font-family:var(--titre);font-size:1.6rem}
+.kpi.alerte b{color:#B3261E}
+.petit-btn{font:inherit;cursor:pointer;border:2px solid var(--encre);background:transparent;color:var(--encre);border-radius:999px;padding:.3rem .9rem}
+.petit-btn:hover{background:var(--soleil)}
+.note{color:var(--gris);font-size:.95rem;margin-top:.6rem}
+ul.simple{padding-left:1.2rem}
+#connexion{max-width:380px;margin:5rem auto;text-align:center}
+.erreur{color:#B3261E;min-height:1.5rem}
+</style>
+</head>
+<body>
+
+<div id="connexion" class="boite">
+  <h3>Administration</h3>
+  <form id="formConnexion">
+    <label for="mdp" style="margin-top:0">Mot de passe</label>
+    <input id="mdp" type="password" autocomplete="current-password" required>
+    <p class="erreur" id="erreurMdp" role="alert"></p>
+    <button class="btn" type="submit">Se connecter</button>
+  </form>
+  <p class="note"><a href="index.html">Retour au site</a></p>
+</div>
+
+<div id="admin" hidden>
+<header><div class="conteneur">
+  <a class="logo" href="admin.html">Administration</a>
+  <nav><a href="index.html" target="_blank" rel="noopener">Voir le site</a><a href="#" id="quitter">Se déconnecter</a></nav>
+</div></header>
+
+<main class="page"><div class="conteneur">
+  <p class="note" id="etat"></p>
+  <div class="onglets" role="tablist">
+    <button role="tab" data-p="dash" aria-selected="true">Tableau de bord</button>
+    <button role="tab" data-p="prod" aria-selected="false">Produits</button>
+    <button role="tab" data-p="spec" aria-selected="false">Spécial</button>
+    <button role="tab" data-p="pub" aria-selected="false">Publier</button>
+  </div>
+
+  <!-- TABLEAU DE BORD -->
+  <div class="panneau actif" id="dash">
+    <div class="boite">
+      <h3>Ouvrir votre classeur de gestion</h3>
+      <p>Choisissez votre fichier <b>gestion-boutique.xlsx</b> pour afficher le stock, les ventes et la trésorerie. Le fichier reste sur votre appareil : rien n'est envoyé sur internet.</p>
+      <p style="margin-top:.8rem"><input type="file" id="fichierExcel" accept=".xlsx" aria-label="Choisir le classeur Excel"></p>
+      <p class="erreur" id="erreurExcel" role="alert"></p>
+    </div>
+    <div class="kpis" id="kpisSite"></div>
+    <div id="resultats"></div>
+  </div>
+
+  <!-- PRODUITS -->
+  <div class="panneau" id="prod">
+    <div class="boite">
+      <h3>Produits du site</h3>
+      <p class="note" style="margin:0 0 1rem">Le SKU doit être identique à celui du classeur Excel. Pour une photo, mettez le fichier dans le dossier <b>images</b> du dépôt et écrivez par exemple <b>images/robe.jpg</b>.</p>
+      <div class="tableau"><table id="tabProduits"></table></div>
+      <p style="margin-top:1rem"><button class="btn" id="ajouter" type="button">Ajouter un produit</button></p>
+      <datalist id="cats"></datalist>
+    </div>
+  </div>
+
+  <!-- SPECIAL -->
+  <div class="panneau" id="spec">
+    <div class="boite">
+      <h3>Annonce</h3>
+      <p class="note" style="margin:0">Cette annonce s'affiche en haut du site et sur la page Spécial. Laissez le texte vide pour la retirer.</p>
+      <label for="annTexte">Texte de l'annonce</label>
+      <textarea id="annTexte" rows="2" style="width:100%"></textarea>
+      <label for="annFin">Dernier jour de l'offre</label>
+      <input type="date" id="annFin">
+    </div>
+    <div class="boite">
+      <h3>Articles en promotion</h3>
+      <div class="tableau"><table id="tabSpecial"></table></div>
+    </div>
+  </div>
+
+  <!-- PUBLIER -->
+  <div class="panneau" id="pub">
+    <div class="boite">
+      <h3>Publier vos modifications</h3>
+      <p>Vos changements sont gardés dans ce navigateur. Pour les mettre en ligne :</p>
+      <ol class="simple" style="margin:.8rem 0 1rem">
+        <li>Téléchargez le fichier <b>data.json</b> ci-dessous.</li>
+        <li>Sur GitHub, ouvrez votre dépôt, puis « Add file » > « Upload files ».</li>
+        <li>Déposez <b>data.json</b> (il remplace l'ancien) et cliquez sur « Commit changes ».</li>
+        <li>Le site se met à jour en 1 à 2 minutes.</li>
+      </ol>
+      <button class="btn" id="telecharger" type="button">Télécharger data.json</button>
+    </div>
+    <div class="boite">
+      <h3>Autres actions</h3>
+      <label for="importJson" style="margin-top:0">Importer un fichier data.json</label>
+      <input type="file" id="importJson" accept=".json">
+      <p style="margin-top:1rem"><button class="petit-btn" id="reinit" type="button">Annuler mes modifications et recharger le site actuel</button></p>
+    </div>
+  </div>
+</div></main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="app.js"></script>
+<script>
+/* Mot de passe : à changer. Attention, il est lisible par quiconque ouvre le code de cette page.
+   La vraie protection est votre compte GitHub : seul lui permet de publier data.json. */
+const MOT_DE_PASSE = "changez-moi";
+const CLE = "boutique-brouillon";
+const $ = id => document.getElementById(id);
+let data = null;
+
+/* ---------- Connexion ---------- */
+$("formConnexion").onsubmit = e => {
+  e.preventDefault();
+  if ($("mdp").value === MOT_DE_PASSE) { sessionStorage.setItem("admin", "1"); ouvrir(); }
+  else $("erreurMdp").textContent = "Mot de passe incorrect.";
+};
+$("quitter").onclick = e => { e.preventDefault(); sessionStorage.removeItem("admin"); location.reload(); };
+if (sessionStorage.getItem("admin") === "1") ouvrir();
+
+async function ouvrir() {
+  $("connexion").hidden = true; $("admin").hidden = false;
+  let brouillon = null;
+  try { brouillon = JSON.parse(localStorage.getItem(CLE)); } catch (e) {}
+  data = brouillon || await chargerDonnees();
+  if (!data.annonce) data.annonce = { texte: "", fin: "" };
+  if (!data.produits) data.produits = [];
+  $("etat").textContent = brouillon ? "Vous avez des modifications non publiées (voir l'onglet Publier)." : "Aucune modification en attente.";
+  tout();
+}
+function sauver() {
+  try { localStorage.setItem(CLE, JSON.stringify(data)); } catch (e) {}
+  $("etat").textContent = "Vous avez des modifications non publiées (voir l'onglet Publier).";
+  kpisSite();
+}
+function tout() { tabProduits(); tabSpecial(); annonce(); kpisSite(); }
+
+/* ---------- Onglets ---------- */
+document.querySelectorAll(".onglets button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".onglets button").forEach(x => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll(".panneau").forEach(p => p.classList.toggle("actif", p.id === b.dataset.p));
+});
+
+/* ---------- Produits ---------- */
+function tabProduits() {
+  $("cats").innerHTML = [...new Set(data.produits.map(p => p.cat))].map(c => `<option value="${esc(c)}">`).join("");
+  const champs = [["id","SKU","petit"],["nom","Nom",""],["cat","Catégorie",""],["prix","Prix","petit"],["emoji","Emoji","petit"],["image","Photo (optionnel)",""]];
+  $("tabProduits").innerHTML = "<tr>" + champs.map(c => `<th>${c[1]}</th>`).join("") + "<th></th></tr>" +
+    data.produits.map((p, i) => "<tr>" + champs.map(([k, l, cl]) =>
+      `<td><input class="${cl}" data-i="${i}" data-k="${k}" value="${esc(p[k])}" aria-label="${l}" ${k==="cat"?'list="cats"':""} ${k==="prix"?'type="number" min="0" step="0.01"':""}></td>`).join("") +
+      `<td><button class="petit-btn" data-sup="${i}" type="button">Supprimer</button></td></tr>`).join("");
+}
+$("tabProduits").addEventListener("input", e => {
+  const { i, k } = e.target.dataset; if (i === undefined) return;
+  data.produits[i][k] = k === "prix" ? Number(e.target.value) : e.target.value; sauver(); tabSpecial();
+});
+$("tabProduits").addEventListener("click", e => {
+  const i = e.target.dataset.sup; if (i === undefined) return;
+  if (confirm("Supprimer « " + data.produits[i].nom + " » ?")) { data.produits.splice(i, 1); sauver(); tout(); }
+});
+$("ajouter").onclick = () => {
+  data.produits.push({ id: "NEW-" + (data.produits.length + 1), nom: "Nouveau produit", cat: "Divers", prix: 0, emoji: "🛍️", couleur: "#BFD7EA", image: "", special: false, prixSpecial: null });
+  sauver(); tout();
+};
+
+/* ---------- Spécial ---------- */
+function annonce() { $("annTexte").value = data.annonce.texte || ""; $("annFin").value = data.annonce.fin || ""; }
+$("annTexte").oninput = e => { data.annonce.texte = e.target.value; sauver(); };
+$("annFin").oninput = e => { data.annonce.fin = e.target.value; sauver(); };
+function tabSpecial() {
+  $("tabSpecial").innerHTML = "<tr><th>En promo</th><th>Produit</th><th>Prix normal</th><th>Prix spécial</th></tr>" +
+    data.produits.map((p, i) => `<tr><td><input type="checkbox" data-s="${i}" ${p.special ? "checked" : ""} aria-label="En promotion : ${esc(p.nom)}"></td>` +
+      `<td>${esc(p.nom)}</td><td>${esc(p.prix)} ${DEVISE}</td>` +
+      `<td><input class="petit" type="number" min="0" step="0.01" data-ps="${i}" value="${p.prixSpecial ?? ""}" aria-label="Prix spécial : ${esc(p.nom)}"></td></tr>`).join("");
+}
+$("tabSpecial").addEventListener("input", e => {
+  const d = e.target.dataset;
+  if (d.s !== undefined) data.produits[d.s].special = e.target.checked;
+  if (d.ps !== undefined) data.produits[d.ps].prixSpecial = e.target.value === "" ? null : Number(e.target.value);
+  sauver();
+});
+
+/* ---------- Publier ---------- */
+$("telecharger").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+  a.download = "data.json"; a.click(); URL.revokeObjectURL(a.href);
+};
+$("importJson").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => { data = JSON.parse(t); sauver(); tout(); alert("Fichier importé."); }).catch(() => alert("Fichier data.json invalide."));
+};
+$("reinit").onclick = async () => {
+  if (!confirm("Annuler toutes vos modifications non publiées ?")) return;
+  localStorage.removeItem(CLE); data = await chargerDonnees(); $("etat").textContent = "Aucune modification en attente."; tout();
+};
+
+/* ---------- Tableau de bord ---------- */
+function kpisSite() {
+  const nb = data.produits.length, sp = data.produits.filter(p => p.special).length;
+  $("kpisSite").innerHTML = `<div class="kpi"><b>${nb}</b>produits sur le site</div><div class="kpi"><b>${sp}</b>articles en promotion</div>`;
+}
+const num = v => { const n = Number(v); return isNaN(n) ? 0 : n; };
+const somme = (l, k) => l.reduce((t, x) => t + num(x[k]), 0);
+const fmt = n => n.toLocaleString("fr-FR", { maximumFractionDigits: 2 }) + " " + DEVISE;
+const jour = d => d instanceof Date ? d.toLocaleDateString("fr-FR") : esc(d);
+
+$("fichierExcel").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  $("erreurExcel").textContent = "";
+  if (typeof XLSX === "undefined") { $("erreurExcel").textContent = "Le lecteur Excel n'a pas pu se charger. Vérifiez votre connexion internet."; return; }
+  const r = new FileReader();
+  r.onload = ev => {
+    try {
+      const wb = XLSX.read(ev.target.result, { type: "array", cellDates: true });
+      const rows = n => XLSX.utils.sheet_to_json(wb.Sheets[n], { defval: "" });
+      afficherExcel(rows("Stock").filter(x => x["SKU"] !== ""), rows("Ventes").filter(x => x["SKU"] !== ""), rows("Transactions").filter(x => x["Entrée"] !== "" || x["Sortie"] !== ""));
+    } catch (err) { $("erreurExcel").textContent = "Fichier non reconnu. Utilisez le classeur gestion-boutique.xlsx sans changer les noms des feuilles et des colonnes."; }
+  };
+  r.readAsArrayBuffer(f);
+};
+function afficherExcel(S, V, T) {
+  const now = new Date();
+  const ventes = somme(V, "Total"), entrees = somme(T, "Entrée"), sorties = somme(T, "Sortie");
+  const mois = V.filter(x => x["Date"] instanceof Date && x["Date"].getMonth() === now.getMonth() && x["Date"].getFullYear() === now.getFullYear());
+  const alertes = S.filter(x => x["Statut"] === "À réapprovisionner");
+  const parArticle = {};
+  V.forEach(x => parArticle[x["Article"]] = (parArticle[x["Article"]] || 0) + num(x["Quantité"]));
+  const top = Object.entries(parArticle).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const k = (v, l, cl = "") => `<div class="kpi ${cl}"><b>${v}</b>${l}</div>`;
+  $("resultats").innerHTML =
+    `<div class="kpis">${k(fmt(somme(S, "Valeur stock")), "valeur du stock")}${k(alertes.length, "articles à réapprovisionner", alertes.length ? "alerte" : "")}` +
+    `${k(fmt(ventes), "total des ventes")}${k(fmt(somme(mois, "Total")), "ventes du mois")}${k(fmt(somme(V, "Marge")), "marge sur les ventes")}` +
+    `${k(fmt(ventes + entrees - sorties), "trésorerie")}</div>` +
+    `<div class="boite"><h3>Stock à surveiller</h3>${alertes.length ? "<ul class='simple'>" + alertes.map(x => `<li>${esc(x["Article"])} : ${esc(x["Stock actuel"])} en stock (seuil ${esc(x["Seuil alerte"])})</li>`).join("") + "</ul>" : "<p>Tous les articles sont au-dessus de leur seuil.</p>"}</div>` +
+    `<div class="boite"><h3>Articles les plus vendus</h3>${top.length ? "<ul class='simple'>" + top.map(t => `<li>${esc(t[0])} : ${t[1]} vendu(s)</li>`).join("") + "</ul>" : "<p>Aucune vente enregistrée.</p>"}</div>` +
+    `<div class="boite"><h3>Dernières ventes</h3>${V.length ? "<ul class='simple'>" + V.slice(-5).reverse().map(x => `<li>${jour(x["Date"])} : ${esc(x["Article"])} x${esc(x["Quantité"])}, ${fmt(num(x["Total"]))} (${esc(x["Paiement"])})</li>`).join("") + "</ul>" : "<p>Aucune vente.</p>"}</div>` +
+    `<div class="boite"><h3>Dernières transactions</h3>${T.length ? "<ul class='simple'>" + T.slice(-5).reverse().map(x => `<li>${jour(x["Date"])} : ${esc(x["Description"] || x["Type"])}, ${num(x["Entrée"]) ? "+" + fmt(num(x["Entrée"])) : "-" + fmt(num(x["Sortie"]))}</li>`).join("") + "</ul>" : "<p>Aucune transaction.</p>"}</div>`;
+}
+</script>
+</body>
+</html>

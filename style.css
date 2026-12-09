@@ -1,0 +1,52 @@
+:root{--encre:#16213E;--craie:#F5F6F8;--soleil:#FFC93C;--ciel:#BFD7EA;--gris:#5B6475;--blanc:#fff;
+--titre:"Bricolage Grotesque","Arial Black",sans-serif;--texte:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--texte);background:var(--craie);color:var(--encre);line-height:1.6;font-size:1.05rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--soleil);outline-offset:3px}
+.conteneur{width:min(1100px,92%);margin-inline:auto}
+.bandeau{background:var(--soleil);text-align:center;padding:.6rem 1rem;font-weight:500}
+header{background:var(--encre);color:var(--craie);position:sticky;top:0;z-index:10}
+header .conteneur{display:flex;justify-content:space-between;align-items:center;padding:.9rem 0;gap:1rem;flex-wrap:wrap}
+.logo{font-family:var(--titre);font-weight:800;font-size:1.4rem;text-decoration:none}
+nav{display:flex;gap:1.4rem}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover,nav a[aria-current]{color:var(--soleil)}
+.hero{background:var(--ciel);padding:4.5rem 0 5rem;overflow:hidden}
+.hero .conteneur{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center}
+.hero h1{font-family:var(--titre);font-weight:800;font-size:clamp(2.6rem,7vw,5.2rem);line-height:1;letter-spacing:-.03em}
+.hero p{max-width:34ch;margin:1.4rem 0 2rem;font-size:1.15rem}
+.btn{display:inline-block;background:var(--encre);color:var(--blanc);padding:.9rem 1.6rem;border-radius:999px;text-decoration:none;font-weight:500;transition:background .2s,color .2s;border:0;font:inherit;cursor:pointer}
+.btn:hover{background:var(--soleil);color:var(--encre)}
+.formes{position:relative;height:300px}
+.formes span{position:absolute;display:block}
+.f1{width:210px;height:210px;background:var(--soleil);border-radius:50%;right:10%;top:0}
+.f2{width:160px;height:250px;background:var(--encre);border-radius:90px 90px 0 0;left:12%;bottom:0}
+.f3{width:120px;height:120px;background:var(--blanc);border-radius:24px;right:0;bottom:10px;transform:rotate(12deg)}
+section{padding:4rem 0}
+h1.titre-page{font-family:var(--titre);font-weight:800;font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:-.03em;line-height:1.05;margin-bottom:.8rem}
+h2{font-family:var(--titre);font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;margin-bottom:1.6rem}
+.filtres{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.filtres button{font:inherit;font-weight:500;cursor:pointer;padding:.55rem 1.2rem;border-radius:999px;border:2px solid var(--encre);background:transparent;color:var(--encre)}
+.filtres button[aria-pressed="true"]{background:var(--encre);color:var(--blanc)}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.4rem}
+.produit{background:var(--blanc);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.produit .visuel{aspect-ratio:4/3;display:grid;place-items:center;font-size:4rem}
+.produit img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.produit .infos{padding:1rem 1.1rem 1.2rem}
+.produit h3{font-family:var(--titre);font-size:1.15rem}
+.produit .cat{color:var(--gris);font-size:.95rem}
+.produit .prix{font-weight:500;margin-top:.4rem}
+.ancien{text-decoration:line-through;color:var(--gris);font-weight:400}
+.badge{position:absolute;top:.7rem;left:.7rem;background:var(--soleil);color:var(--encre);font-weight:500;font-size:.9rem;padding:.2rem .8rem;border-radius:999px;z-index:1}
+.vide{color:var(--gris);padding:1rem 0}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.contact{background:var(--encre);color:var(--craie)}
+.contact a{color:var(--soleil)}
+.contact ul{list-style:none;padding:0}
+.contact li{padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.18);display:flex;justify-content:space-between;gap:1rem}
+footer{background:var(--encre);color:var(--ciel);text-align:center;padding:1.4rem 0;font-size:.95rem;border-top:1px solid rgba(255,255,255,.15)}
+footer a{color:var(--ciel);opacity:.7}
+@media (max-width:760px){.hero .conteneur,.deux{grid-template-columns:1fr}.formes{height:220px}nav{gap:1rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

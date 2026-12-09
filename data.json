@@ -1,0 +1,17 @@
+{
+  "annonce": { "texte": "Offres de fin d'année : jusqu'à -30% sur une sélection d'articles.", "fin": "2026-12-31" },
+  "produits": [
+    { "id": "VET-001", "nom": "T-shirt coton", "cat": "Vêtements", "prix": 12, "emoji": "👕", "couleur": "#BFD7EA", "image": "", "special": true, "prixSpecial": 9 },
+    { "id": "VET-002", "nom": "Robe d'été", "cat": "Vêtements", "prix": 28, "emoji": "👗", "couleur": "#FFE29A", "image": "", "special": false, "prixSpecial": null },
+    { "id": "VET-003", "nom": "Jean droit", "cat": "Vêtements", "prix": 30, "emoji": "👖", "couleur": "#C9D3EE", "image": "", "special": false, "prixSpecial": null },
+    { "id": "VET-004", "nom": "Veste légère", "cat": "Vêtements", "prix": 45, "emoji": "🧥", "couleur": "#D9E8D4", "image": "", "special": false, "prixSpecial": null },
+    { "id": "CHA-001", "nom": "Baskets de ville", "cat": "Chaussures", "prix": 40, "emoji": "👟", "couleur": "#FFD1C2", "image": "", "special": true, "prixSpecial": 32 },
+    { "id": "CHA-002", "nom": "Sandales confort", "cat": "Chaussures", "prix": 18, "emoji": "🩴", "couleur": "#FFE29A", "image": "", "special": false, "prixSpecial": null },
+    { "id": "CHA-003", "nom": "Chaussures de cuir", "cat": "Chaussures", "prix": 55, "emoji": "👞", "couleur": "#E3D5C5", "image": "", "special": false, "prixSpecial": null },
+    { "id": "DIV-001", "nom": "Sac à main", "cat": "Divers", "prix": 25, "emoji": "👜", "couleur": "#E7D3F0", "image": "", "special": false, "prixSpecial": null },
+    { "id": "DIV-002", "nom": "Casquette", "cat": "Divers", "prix": 9, "emoji": "🧢", "couleur": "#BFD7EA", "image": "", "special": false, "prixSpecial": null },
+    { "id": "DIV-003", "nom": "Ceinture", "cat": "Divers", "prix": 11, "emoji": "🪢", "couleur": "#D9E8D4", "image": "", "special": false, "prixSpecial": null },
+    { "id": "DIV-004", "nom": "Lunettes de soleil", "cat": "Divers", "prix": 14, "emoji": "🕶️", "couleur": "#FFD1C2", "image": "", "special": false, "prixSpecial": null },
+    { "id": "DIV-005", "nom": "Montre classique", "cat": "Divers", "prix": 35, "emoji": "⌚", "couleur": "#C9D3EE", "image": "", "special": false, "prixSpecial": null }
+  ]
+}
